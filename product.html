@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html { background: #f6f7f4; }
+      html[data-theme="dark"] { background: #0b1510; }
+      html.no-fouc body { opacity: 0; }
+    </style>
+    <script>
+      ;(function () {
+        var root = document.documentElement
+        root.classList.add('no-fouc')
+        setTimeout(function () { root.classList.remove('no-fouc') }, 1500)
+      })()
+    </script>
+
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>პროდუქტი — მადლობა მარკეტ.ge</title>
+    <meta name="description" content="პროდუქტის დეტალები, ფასი, მარაგი და მიწოდება მადლობა მარკეტ.ge-ზე." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      ;(function () {
+        try {
+          var theme = 'dark'
+          localStorage.setItem('madloba.theme', 'dark')
+          document.documentElement.dataset.theme = theme
+        } catch (error) {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
+    <link rel="stylesheet" href="assets/product.css" />
+    <link rel="stylesheet" href="assets/redesign.css" />
+  </head>
+  <body data-page="product">
+    <a class="skip-link" href="#main">კონტენტზე გადასვლა</a>
+    <div id="site-header"></div>
+
+    <main id="main" class="page">
+      <section class="container">
+        <nav class="breadcrumbs" id="crumbs" aria-label="ნავიგაცია"></nav>
+        <div class="detail-layout">
+          <div>
+            <div class="detail-media">
+              <img id="product-image" src="" alt="" />
+            </div>
+
+            <div class="detail-copy">
+              <section class="form-card">
+                <h2>პროდუქტის აღწერა</h2>
+                <p id="product-description"></p>
+              </section>
+              <section class="form-card">
+                <h2>მახასიათებლები</h2>
+                <table class="specs" id="product-specs"></table>
+              </section>
+              <section class="form-card">
+                <h2>მიწოდება და დაბრუნება</h2>
+                <p class="muted">
+                  მიწოდება ხდება გამყიდველის მიერ მითითებულ ქალაქში. კურიერის ღირებულება — 5 ₾,
+                  უფასოა 150 ₾-ზე მეტი შეკვეთისას. დაბრუნების პირობები განისაზღვრება გამყიდველის
+                  წესებით და შეკვეთის დეტალებშია მითითებული.
+                </p>
+              </section>
+            </div>
+          </div>
+
+          <aside class="detail-info">
+            <p class="muted small" id="product-category"></p>
+            <h1 id="product-title"></h1>
+            <div class="detail-meta">
+              <span id="product-seller"></span>
+              <span id="product-stock"></span>
+            </div>
+
+            <div class="buy-panel">
+              <div class="buy-price">
+                <span class="price" id="product-price"></span>
+                <span class="price-old" id="product-old-price" hidden></span>
+              </div>
+              <div class="row">
+                <div class="qty">
+                  <button type="button" id="qty-minus" aria-label="რაოდენობის შემცირება">−</button>
+                  <input id="qty-input" type="text" inputmode="numeric" value="1" aria-label="რაოდენობა" />
+                  <button type="button" id="qty-plus" aria-label="რაოდენობის გაზრდა">+</button>
+                </div>
+                <span class="muted small" id="qty-hint"></span>
+              </div>
+              <div class="buy-actions">
+                <button class="btn btn-primary" type="button" id="add-to-cart">კალათაში დამატება</button>
+                <button class="btn btn-accent" type="button" id="buy-now">ახლავე ყიდვა</button>
+                <button class="btn btn-ghost" type="button" id="fav-toggle"></button>
+              </div>
+              <div class="seller-box" id="seller-box"></div>
+              <div class="notice">
+                <span data-icon="info"></span>
+                <span>შეკვეთა და გადახდა ხდება მადლობა მარკეტ.ge-ზე. პროდუქტის ხარისხსა და მარაგზე პასუხისმგებელია გამყიდველი.</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>მსგავსი პროდუქტები</h2>
+          </div>
+          <div class="product-grid" id="related-grid"></div>
+        </section>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="assets/product.js" defer></script>
+    <script src="assets/page-transition.js" defer></script>
+    <script src="assets/ui-effects.js" defer></script>
+    <script src="assets/redesign.js" defer></script>
+    <script src="assets/i18n-data.js" defer></script>
+    <script src="support-menu.js" defer></script>
+    <script src="ai-assistant-widget.js" defer data-api="/api/assistant/chat" data-mode="marketplace"></script>
+  </body>
+</html>

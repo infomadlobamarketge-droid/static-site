@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html { background: #f6f7f4; }
+      html[data-theme="dark"] { background: #0b1510; }
+      html.no-fouc body { opacity: 0; }
+    </style>
+    <script>
+      ;(function () {
+        var root = document.documentElement
+        root.classList.add('no-fouc')
+        setTimeout(function () { root.classList.remove('no-fouc') }, 1500)
+      })()
+    </script>
+
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>შესვლა — მადლობა მარკეტ.ge</title>
+    <meta name="description" content="შესვლა მადლობა მარკეტ.ge-ს ანგარიშზე — მყიდველისა და გამყიდველის ერთი შესვლის ფორმა." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/auth.css" />
+    <link rel="stylesheet" href="assets/redesign.css" />
+    <script>
+      ;(function () {
+        try {
+          var theme = 'dark'
+          localStorage.setItem('madloba.theme', 'dark')
+          document.documentElement.dataset.theme = theme
+          var lang = localStorage.getItem('madloba.lang')
+          if (lang) document.documentElement.lang = lang
+        } catch (error) {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
+  </head>
+  <body data-page="login">
+    <a class="skip-link" href="#main">კონტენტზე გადასვლა</a>
+    <div id="site-header"></div>
+
+    <main id="main" class="auth-page">
+      <div class="container auth-shell">
+        <aside class="auth-visual">
+          <img data-photo="hero" src="images/photo-hero.webp" alt="" />
+          <div class="auth-visual-scrim" aria-hidden="true"></div>
+          <div class="auth-visual-body">
+            <span class="auth-visual-brand">მადლობა მარკეტ<span>.ge</span></span>
+            <h2 data-i18n="login.visualTitle">ერთი პლატფორმა — გამყიდველები და მარტივი შოპინგი.</h2>
+            <p data-i18n="login.visualText">შეინახე რჩეულები, მართე კალათა და თვალი ადევნე შეკვეთას ერთ ანგარიშში.</p>
+            <ul class="auth-visual-list">
+              <li><span data-icon="checkCircle"></span> <span data-i18n="hero.point1">ერთი კალათა — უამრავი პროდუქტი</span></li>
+              <li><span data-icon="checkCircle"></span> <span data-i18n="hero.point2">შეკვეთის სტატუსი და ისტორია</span></li>
+              <li><span data-icon="checkCircle"></span> <span data-i18n="hero.point4">გადამოწმებული გამყიდველები</span></li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="auth-panel">
+          <div class="auth-card">
+            <span class="auth-eyebrow" data-i18n="login.eyebrow">კეთილი იყოს შენი დაბრუნება</span>
+            <h1 data-i18n="login.title">შესვლა ანგარიშზე</h1>
+            <p data-i18n="login.text">შედი ანგარიშზე, რომ გააგრძელო შეძენა და ნახო შეკვეთები.</p>
+
+            <form id="login-form" novalidate>
+              <div class="field">
+                <label for="login-email" data-i18n="login.email">ელფოსტა</label>
+                <div class="input-icon">
+                  <span data-icon="mail"></span>
+                  <input class="input" id="login-email" type="email" autocomplete="email" placeholder="name@example.com" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="login-password" data-i18n="login.password">პაროლი</label>
+                <div class="password-wrap">
+                  <input class="input" id="login-password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+                  <button class="password-toggle" type="button" data-toggle-password="login-password" aria-label="პაროლის ჩვენება">
+                    <span data-icon="eye"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="auth-row">
+                <label class="check"><input type="checkbox" id="login-remember" /> <span data-i18n="login.remember">დამახსოვრება</span></label>
+                <button class="forgot" type="button" id="forgot-password" data-i18n="login.forgot">დაგავიწყდა პაროლი?</button>
+              </div>
+              <p class="form-error" id="login-error" role="alert" hidden></p>
+              <button class="btn btn-primary btn-block" type="submit">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="btn-label" data-i18n="login.submit">შესვლა</span>
+              </button>
+            </form>
+
+            <p class="auth-alt">
+              <span data-i18n="login.noAccount">არ გაქვს ანგარიში?</span>
+              <a href="register.html" data-i18n="login.registerLink">რეგისტრაცია</a>
+            </p>
+
+            <div class="notice auth-demo">
+              <span data-icon="info"></span>
+              <span data-i18n="login.demo">დემო ანგარიშები: buyer@madloba.ge / buyer123 · seller@madloba.ge / seller123 · admin@madloba.ge / admin123</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="assets/auth.js" defer></script>
+    <script src="assets/page-transition.js" defer></script>
+    <script src="assets/ui-effects.js" defer></script>
+    <script src="assets/redesign.js" defer></script>
+    <script src="assets/i18n-data.js" defer></script>
+    <script src="support-menu.js" defer></script>
+    <script src="ai-assistant-widget.js" defer data-api="/api/assistant/chat" data-mode="marketplace"></script>
+  </body>
+</html>

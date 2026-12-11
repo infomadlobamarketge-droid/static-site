@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html { background: #f6f7f4; }
+      html[data-theme="dark"] { background: #0b1510; }
+      html.no-fouc body { opacity: 0; }
+    </style>
+    <script>
+      ;(function () {
+        var root = document.documentElement
+        root.classList.add('no-fouc')
+        setTimeout(function () { root.classList.remove('no-fouc') }, 1500)
+      })()
+    </script>
+
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>მადლობა მარკეტ.ge — ქართული მარკეტპლეისი</title>
+    <meta
+      name="description"
+      content="მადლობა მარკეტ.ge — ქართული მარკეტპლეისი. იყიდე გამყიდველების პროდუქტები, მართე შეკვეთები და გახდი გამყიდველი ერთ სივრცეში."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/home.css" />
+    <link rel="stylesheet" href="assets/redesign.css" />
+    <script>
+      ;(function () {
+        try {
+          var theme = 'dark'
+          localStorage.setItem('madloba.theme', 'dark')
+          document.documentElement.dataset.theme = theme
+          var lang = localStorage.getItem('madloba.lang')
+          if (lang) document.documentElement.lang = lang
+        } catch (error) {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
+  </head>
+  <body data-page="home">
+    <a class="skip-link" href="#main">კონტენტზე გადასვლა</a>
+    <div id="site-header"></div>
+
+    <main id="main" class="page">
+      <section class="container hero-shell">
+        <div class="hero">
+          <img class="hero-bg" data-photo="hero" src="images/photo-hero.webp" alt="" />
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <div class="hero-inner">
+            <div class="hero-copy">
+              <h1 data-i18n="hero.title">შეიძინე სასურველი პროდუქტები სწრაფად და მარტივად ჩვენთან — მადლობა მარკეტ.ge-ზე</h1>
+              <p data-i18n="hero.text">
+                უამრავი მაღაზია,  მრავალფეროვანი პროდუქტის არჩევანი და ერთი კალათა. შეუკვეთე, გადაიხადე და თვალი ადევნე
+                შეკვეთას — ერთ სივრცეში.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-accent" href="catalog.html"><span data-i18n="hero.browse">კატალოგის დათვალიერება</span></a>
+                <a class="btn btn-hero-ghost" href="register.html?role=seller"><span data-i18n="hero.sell">გახდი გამყიდველი</span></a>
+              </div>
+              <dl class="hero-stats">
+                <div><dt data-i18n="hero.statSellers">გამყიდველი</dt><dd id="hero-stat-sellers">—</dd></div>
+                <div><dt data-i18n="hero.statProducts">პროდუქტი</dt><dd id="hero-stat-products">—</dd></div>
+                <div><dt data-i18n="hero.statCities">ქალაქი</dt><dd id="hero-stat-cities">—</dd></div>
+              </dl>
+            </div>
+
+            <aside class="hero-card">
+              <strong data-i18n="hero.cardTitle">რატომ მადლობა მარკეტ.ge?</strong>
+              <ul>
+                <li><span data-icon="checkCircle"></span> <span data-i18n="hero.point1">ერთი კალათა — უამრავი პროდუქტი</span></li>
+                <li><span data-icon="checkCircle"></span> <span data-i18n="hero.point2">შეკვეთის სტატუსი და ისტორია</span></li>
+                <li><span data-icon="checkCircle"></span> <span data-i18n="hero.point3">ქართული ლარი და მიწოდება</span></li>
+                <li><span data-icon="checkCircle"></span> <span data-i18n="hero.point4">გადამოწმებული გამყიდველები</span></li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section" id="categories">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="home.categoriesTitle">პოპულარული კატეგორიები</h2>
+            <p class="muted" data-i18n="home.categoriesText">აირჩიე კატეგორია და იპოვე სასურველი პროდუქტი.</p>
+          </div>
+          <a class="link-arrow" href="catalog.html"><span data-i18n="home.allCatalog">მთელი კატალოგი</span> <span data-icon="arrowRight"></span></a>
+        </div>
+        <div class="cat-grid" id="category-grid"></div>
+      </section>
+
+      <section class="container section section-panel">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="home.featuredTitle">რჩეული პროდუქტები</h2>
+            <p class="muted" data-i18n="home.featuredText">პლატფორმის რჩეული შეთავაზებები გამყიდველებისგან.</p>
+          </div>
+          <a class="link-arrow" href="catalog.html?sort=featured"><span data-i18n="home.allFeatured">ყველა რჩეული</span> <span data-icon="arrowRight"></span></a>
+        </div>
+        <div class="product-grid" id="featured-grid"></div>
+      </section>
+
+      <section class="container section section-panel" id="offers">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="home.offersTitle">სპეციალური შეთავაზებები</h2>
+            <p class="muted" data-i18n="home.offersText">ფასდაკლებები, რომლებიც გამყიდველებმა თავად გამოაცხადეს.</p>
+          </div>
+          <a class="link-arrow" href="catalog.html?offers=1"><span data-i18n="home.allOffers">ყველა აქცია</span> <span data-icon="arrowRight"></span></a>
+        </div>
+        <div class="product-grid" id="offers-grid"></div>
+      </section>
+
+      <section class="container section section-panel">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="home.newTitle">ახალი პროდუქტები</h2>
+            <p class="muted" data-i18n="home.newText">ბოლო დღეებში დამატებული პროდუქტები.</p>
+          </div>
+          <a class="link-arrow" href="catalog.html?sort=newest"><span data-i18n="home.allNew">ყველა სიახლე</span> <span data-icon="arrowRight"></span></a>
+        </div>
+        <div class="product-grid" id="new-grid"></div>
+      </section>
+
+      <section class="container section section-panel">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="home.popularTitle">პოპულარული პროდუქტები</h2>
+            <p class="muted" data-i18n="home.popularText">ყველაზე ხშირად შეძენილი პროდუქტები.</p>
+          </div>
+          <a class="link-arrow" href="catalog.html?sort=popular"><span data-i18n="home.allPopular">ყველა პოპულარული</span> <span data-icon="arrowRight"></span></a>
+        </div>
+        <div class="product-grid" id="popular-grid"></div>
+      </section>
+
+      <section class="container section">
+        <div class="editorial">
+          <div class="editorial-media">
+            <img data-photo="editorial" src="images/photo-river.webp" alt="მთის ნაკადული ქართულ ტყეში" loading="lazy" />
+          </div>
+          <div class="editorial-body">
+            <h2 class="editorial-title"><span class="brand-word">მადლობა მარკეტ<span>.ge</span></span> <span data-i18n="editorial.titleRest">— საქართველოში წარმოდგენილი პროდუქტები ერთ სივრცეში</span></h2>
+            <p data-i18n="editorial.text">
+              მადლობა მარკეტ.ge აერთიანებს ინდ. მეწარმეებს, იურიდიულ პირებსა და ბრენდებს. პლატფორმა,
+              სადაც პროდუქტის მრავალფეროვნება და მომხმარებლის გემოვნება ერთმანეთ ერწყმის
+            </p>
+            <a class="btn btn-outline" href="catalog.html"><span data-i18n="editorial.cta">ნახე გამყიდველები</span> <span data-icon="arrowRight"></span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section">
+        <div class="seller-band">
+          <div>
+            <h2 data-i18n="sellerCta.title">გაყიდე მადლობა მარკეტ.ge-ზე</h2>
+            <p data-i18n="sellerCta.text">
+              შექმენი გამყიდველის პროფილი, ატვირთე პროდუქტები, მიიღე შეკვეთები და მართე გაყიდვები საკუთარი პანელიდან.
+              რეგისტრაცია უფასოა.
+            </p>
+          </div>
+          <div class="seller-band-actions">
+            <a class="btn btn-primary" href="seller.html"><span data-i18n="sellerCta.panel">გამყიდველის პანელი</span></a>
+            <a class="btn btn-outline" href="register.html?role=seller"><span data-i18n="sellerCta.register">გამყიდველად რეგისტრაცია</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="assets/home.js" defer></script>
+    <script src="assets/page-transition.js" defer></script>
+    <script src="assets/ui-effects.js" defer></script>
+    <script src="assets/redesign.js" defer></script>
+    <script src="assets/i18n-data.js" defer></script>
+    <script src="support-menu.js" defer></script>
+    <script src="ai-assistant-widget.js" defer data-api="/api/assistant/chat" data-mode="marketplace"></script>
+  </body>
+</html>

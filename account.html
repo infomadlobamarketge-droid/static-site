@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html { background: #f6f7f4; }
+      html[data-theme="dark"] { background: #0b1510; }
+      html.no-fouc body { opacity: 0; }
+    </style>
+    <script>
+      ;(function () {
+        var root = document.documentElement
+        root.classList.add('no-fouc')
+        setTimeout(function () { root.classList.remove('no-fouc') }, 1500)
+      })()
+    </script>
+
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ჩემი ანგარიში — მადლობა მარკეტ.ge</title>
+    <meta name="description" content="ანგარიშის პარამეტრები, მისამართები და რჩეული პროდუქტები." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/account.css" />
+    <link rel="stylesheet" href="assets/redesign.css" />
+    <script>
+      ;(function () {
+        try {
+          var theme = 'dark'
+          localStorage.setItem('madloba.theme', 'dark')
+          document.documentElement.dataset.theme = theme
+        } catch (error) {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
+  </head>
+  <body data-page="account">
+    <a class="skip-link" href="#main">კონტენტზე გადასვლა</a>
+    <div id="site-header"></div>
+
+    <main id="main" class="page">
+      <section class="container">
+        <div class="page-head">
+          <nav class="breadcrumbs" aria-label="ნავიგაცია">
+            <a href="index.html">მთავარი</a> <span>/</span> <span>ანგარიში</span>
+          </nav>
+          <h1>ჩემი ანგარიში</h1>
+          <p>მართე პირადი ინფორმაცია, მისამართები და გამყიდველის სტატუსი.</p>
+        </div>
+
+        <div class="split">
+          <div>
+            <section class="panel">
+              <div class="panel-title"><h2>პირადი ინფორმაცია</h2></div>
+              <form id="profile-form" novalidate>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="acc-name">სახელი და გვარი</label>
+                    <input class="input" id="acc-name" autocomplete="name" required />
+                  </div>
+                  <div class="field">
+                    <label for="acc-phone">ტელეფონი</label>
+                    <input class="input" id="acc-phone" type="tel" autocomplete="tel" />
+                  </div>
+                  <div class="field full">
+                    <label for="acc-email">ელფოსტა</label>
+                    <input class="input" id="acc-email" type="email" readonly />
+                  </div>
+                </div>
+                <p class="form-success" id="profile-success" hidden>ცვლილებები შენახულია.</p>
+                <button class="btn btn-primary" type="submit" style="margin-top: 12px">შენახვა</button>
+              </form>
+            </section>
+
+            <section class="panel">
+              <div class="panel-title"><h2>მიწოდების მისამართები</h2></div>
+              <div id="address-list"></div>
+              <form id="address-form" style="margin-top: 12px" novalidate>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="addr-label">დასახელება</label>
+                    <input class="input" id="addr-label" placeholder="მაგ: სახლი, სამსახური" />
+                  </div>
+                  <div class="field">
+                    <label for="addr-city">ქალაქი</label>
+                    <select class="select" id="addr-city"></select>
+                  </div>
+                  <div class="field full">
+                    <label for="addr-address">მისამართი</label>
+                    <input class="input" id="addr-address" placeholder="ქუჩა, კორპუსი, ბინა" required />
+                  </div>
+                </div>
+                <button class="btn btn-ghost btn-sm" type="submit" style="margin-top: 10px">მისამართის დამატება</button>
+              </form>
+            </section>
+          </div>
+
+          <aside>
+            <section class="panel">
+              <div class="panel-title"><h2>პაროლის შეცვლა</h2></div>
+              <form id="password-form" novalidate>
+                <div class="field">
+                  <label for="pw-old">მიმდინარე პაროლი</label>
+                  <input class="input" id="pw-old" type="password" autocomplete="current-password" required />
+                </div>
+                <div class="field">
+                  <label for="pw-new">ახალი პაროლი</label>
+                  <input class="input" id="pw-new" type="password" autocomplete="new-password" required />
+                </div>
+                <div class="field">
+                  <label for="pw-confirm">გაიმეორე ახალი პაროლი</label>
+                  <input class="input" id="pw-confirm" type="password" autocomplete="new-password" required />
+                </div>
+                <p class="form-error" id="password-error" role="alert" hidden></p>
+                <p class="form-success" id="password-success" hidden>პაროლი შეცვლილია.</p>
+                <button class="btn btn-ghost btn-block" type="submit" style="margin-top: 10px">პაროლის განახლება</button>
+              </form>
+            </section>
+
+            <section class="panel">
+              <div class="panel-title"><h2>შეტყობინებები</h2></div>
+              <div id="notifications"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-title"><h2>დახმარება</h2></div>
+              <p class="muted small">შეკვეთებთან დაკავშირებული კითხვები გადაწყვეტილია შეკვეთის გვერდიდან.</p>
+              <a class="btn btn-outline btn-sm btn-block" href="orders.html" style="margin-top: 10px">ჩემი შეკვეთები</a>
+            </section>
+          </aside>
+        </div>
+
+        <section class="panel" id="seller-panel" style="margin-top: 16px"></section>
+
+        <section class="section">
+          <div class="section-head"><h2>რჩეული პროდუქტები</h2></div>
+          <div class="product-grid" id="favorites-grid"></div>
+          <div class="empty" id="favorites-empty" hidden>
+            <span data-icon="heart"></span>
+            <strong>რჩეულები ცარიელია</strong>
+            <span>დააჭირე გულს პროდუქტის ბარათზე, რომ აქ შემოინახო.</span>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="assets/account.js" defer></script>
+    <script src="assets/page-transition.js" defer></script>
+    <script src="assets/ui-effects.js" defer></script>
+    <script src="assets/redesign.js" defer></script>
+    <script src="assets/i18n-data.js" defer></script>
+    <script src="support-menu.js" defer></script>
+    <script src="ai-assistant-widget.js" defer data-api="/api/assistant/chat" data-mode="marketplace"></script>
+  </body>
+</html>

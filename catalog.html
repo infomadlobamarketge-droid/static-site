@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html { background: #f6f7f4; }
+      html[data-theme="dark"] { background: #0b1510; }
+      html.no-fouc body { opacity: 0; }
+    </style>
+    <script>
+      ;(function () {
+        var root = document.documentElement
+        root.classList.add('no-fouc')
+        setTimeout(function () { root.classList.remove('no-fouc') }, 1500)
+      })()
+    </script>
+
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>კატალოგი — მადლობა მარკეტ.ge</title>
+    <meta name="description" content="ქართული მარკეტპლეისის კატალოგი — ფილტრები კატეგორიით, ფასით, ბრენდითა და მარაგით." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/catalog.css" />
+    <link rel="stylesheet" href="assets/redesign.css" />
+    <script>
+      ;(function () {
+        try {
+          var theme = 'dark'
+          localStorage.setItem('madloba.theme', 'dark')
+          document.documentElement.dataset.theme = theme
+        } catch (error) {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
+  </head>
+  <body data-page="catalog">
+    <a class="skip-link" href="#main">კონტენტზე გადასვლა</a>
+    <div id="site-header"></div>
+
+    <main id="main" class="page">
+      <section class="container page-head">
+        <nav class="breadcrumbs" aria-label="ნავიგაცია" data-i18n-aria="info.breadcrumbs">
+          <a href="index.html" data-i18n="catalog.home">მთავარი</a> <span>/</span> <span data-i18n="catalog.title">კატალოგი</span>
+        </nav>
+        <h1 id="catalog-title" data-i18n="catalog.title">კატალოგი</h1>
+        <p id="catalog-lead" data-i18n="catalog.lead">აირჩიე კატეგორია ან გამოიყენე ფილტრები — ყველა პროდუქტი იყიდება მადლობა მარკეტ.ge-ზე.</p>
+      </section>
+
+      <section class="container catalog-layout">
+        <aside class="filters" aria-label="ფილტრები" data-i18n-aria="catalog.filters">
+          <h2 data-i18n="catalog.filters">ფილტრები</h2>
+          <div class="filter-field">
+            <label for="filter-q" data-i18n="catalog.search">ძებნა</label>
+            <input class="input" id="filter-q" type="search" placeholder="პროდუქტი ან ბრენდი" data-i18n-placeholder="catalog.searchPlaceholder" />
+          </div>
+          <div class="filter-field">
+            <label for="filter-category" data-i18n="catalog.category">კატეგორია</label>
+            <select class="select" id="filter-category"></select>
+          </div>
+          <div class="filter-field">
+            <label data-i18n="catalog.price">ფასი (₾)</label>
+            <div class="price-range">
+              <input class="input" id="filter-min" type="number" min="0" step="1" placeholder="დან" data-i18n-placeholder="catalog.priceFrom" />
+              <input class="input" id="filter-max" type="number" min="0" step="1" placeholder="მდე" data-i18n-placeholder="catalog.priceTo" />
+            </div>
+          </div>
+          <div class="filter-field">
+            <label for="filter-brand" data-i18n="catalog.brand">ბრენდი</label>
+            <select class="select" id="filter-brand"></select>
+          </div>
+          <div class="filter-field">
+            <label for="filter-condition" data-i18n="catalog.condition">მდგომარეობა</label>
+            <select class="select" id="filter-condition">
+              <option value="" data-i18n="catalog.allConditions">ყველა</option>
+              <option value="new" data-i18n="catalog.conditionNew">ახალი</option>
+              <option value="used" data-i18n="catalog.conditionUsed">მეორადი</option>
+            </select>
+          </div>
+          <label class="check"><input type="checkbox" id="filter-stock" /> <span data-i18n="catalog.inStockOnly">მხოლოდ მარაგში</span></label>
+          <button class="btn btn-ghost btn-block btn-sm" type="button" id="filters-reset" data-i18n="catalog.resetFilters">ფილტრების გასუფთავება</button>
+        </aside>
+
+        <div>
+          <div class="results-bar">
+            <p id="results-summary" aria-live="polite"></p>
+            <label class="sort">
+              <span data-i18n="catalog.sort">დალაგება</span>
+              <select class="select" id="filter-sort">
+                <option value="featured" data-i18n="catalog.sortFeatured">რჩეული</option>
+                <option value="newest" data-i18n="catalog.sortNewest">ახალი</option>
+                <option value="popular" data-i18n="catalog.sortPopular">პოპულარული</option>
+                <option value="price-asc" data-i18n="catalog.sortPriceAsc">ფასი: ზრდადობით</option>
+                <option value="price-desc" data-i18n="catalog.sortPriceDesc">ფასი: კლებადობით</option>
+              </select>
+            </label>
+          </div>
+          <div class="product-grid" id="product-grid"></div>
+          <div class="empty" id="empty-state" hidden>
+            <span data-icon="search"></span>
+            <strong data-i18n="catalog.emptyTitle">ვერაფერი მოიძებნა</strong>
+            <span data-i18n="catalog.emptyText">შეცვალე ძებნა ან გაასუფთავე ფილტრები.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="assets/catalog.js" defer></script>
+    <script src="assets/page-transition.js" defer></script>
+    <script src="assets/ui-effects.js" defer></script>
+    <script src="assets/redesign.js" defer></script>
+    <script src="assets/i18n-data.js" defer></script>
+    <script src="support-menu.js" defer></script>
+    <script src="ai-assistant-widget.js" defer data-api="/api/assistant/chat" data-mode="marketplace"></script>
+  </body>
+</html>

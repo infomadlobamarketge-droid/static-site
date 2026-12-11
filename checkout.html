@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html { background: #f6f7f4; }
+      html[data-theme="dark"] { background: #0b1510; }
+      html.no-fouc body { opacity: 0; }
+    </style>
+    <script>
+      ;(function () {
+        var root = document.documentElement
+        root.classList.add('no-fouc')
+        setTimeout(function () { root.classList.remove('no-fouc') }, 1500)
+      })()
+    </script>
+
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>შეკვეთის გაფორმება — მადლობა მარკეტ.ge</title>
+    <meta name="description" content="შეკვეთის გაფორმება მადლობა მარკეტ.ge-ზე — მიწოდება, გადახდა და შეკვეთის შეჯამება." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/checkout.css" />
+    <link rel="stylesheet" href="assets/redesign.css" />
+    <script>
+      ;(function () {
+        try {
+          var theme = 'dark'
+          localStorage.setItem('madloba.theme', 'dark')
+          document.documentElement.dataset.theme = theme
+        } catch (error) {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
+  </head>
+  <body data-page="checkout">
+    <a class="skip-link" href="#main">კონტენტზე გადასვლა</a>
+    <div id="site-header"></div>
+
+    <main id="main" class="page">
+      <section class="container">
+        <div class="page-head">
+          <nav class="breadcrumbs" aria-label="ნავიგაცია">
+            <a href="index.html">მთავარი</a> <span>/</span> <a href="cart.html">კალათა</a> <span>/</span>
+            <span>გაფორმება</span>
+          </nav>
+          <h1>შეკვეთის გაფორმება</h1>
+          <p>შეავსე მიწოდების მონაცემები — შეკვეთა ავტომატურად დაიყოფა გამყიდველების მიხედვით.</p>
+        </div>
+
+        <form class="checkout-layout" id="checkout-form" novalidate>
+          <div>
+            <section class="form-card">
+              <h2>მიმღები და მიწოდება</h2>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="co-name">სახელი და გვარი *</label>
+                  <input class="input" id="co-name" name="name" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="co-phone">ტელეფონი *</label>
+                  <input class="input" id="co-phone" name="phone" type="tel" autocomplete="tel" placeholder="+995 5XX XX XX XX" required />
+                </div>
+                <div class="field full">
+                  <label for="co-email">ელფოსტა *</label>
+                  <input class="input" id="co-email" name="email" type="email" autocomplete="email" required />
+                </div>
+                <div class="field">
+                  <label for="co-city">ქალაქი *</label>
+                  <select class="select" id="co-city" name="city" required></select>
+                </div>
+                <div class="field">
+                  <label>მიწოდების მეთოდი</label>
+                  <label class="check"><input type="radio" name="method" value="courier" checked /> კურიერი — 5 ₾ (150 ₾-ზე მეტი უფასო)</label>
+                  <label class="check"><input type="radio" name="method" value="pickup" /> თვითგატანა გამყიდველთან</label>
+                </div>
+                <div class="field full" id="address-field">
+                  <label for="co-address">მიწოდების მისამართი *</label>
+                  <input class="input" id="co-address" name="address" autocomplete="street-address" placeholder="ქუჩა, კორპუსი, ბინა" />
+                </div>
+              </div>
+            </section>
+
+            <section class="form-card">
+              <h2>გადახდა</h2>
+              <div class="form-grid">
+                <label class="check"><input type="radio" name="payment" value="cod" checked /> ნაღდი გადახდა მიწოდებისას</label>
+                <label class="check"><input type="radio" name="payment" value="card" /> ბარათით გადახდა — ტესტ რეჟიმი</label>
+              </div>
+              <div class="notice" style="margin-top: 12px">
+                <span data-icon="info"></span>
+                <span>
+                  ბარათით გადახდის ინტეგრაცია ჯერ არ არის დაკავშირებული — ტესტ რეჟიმში რეალური თანხა არ ჩამოგეჭრება.
+                  პროდუქციის ხარისხსა და მიწოდებაზე პასუხისმგებელია გამყიდველი.
+                </span>
+              </div>
+            </section>
+
+            <p class="form-error" id="checkout-error" role="alert" hidden></p>
+          </div>
+
+          <aside class="summary">
+            <h2>შეკვეთის შეჯამება</h2>
+            <div id="checkout-items"></div>
+            <div class="summary-row"><span>პროდუქტები</span><span id="co-subtotal"></span></div>
+            <div class="summary-row"><span>მიწოდება</span><span id="co-shipping"></span></div>
+            <div class="summary-row total"><span>სულ</span><span id="co-total"></span></div>
+            <button class="btn btn-accent btn-block" type="submit">შეკვეთის დადასტურება</button>
+            <a class="btn btn-ghost btn-block" href="cart.html">კალათაში დაბრუნება</a>
+          </aside>
+        </form>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="assets/checkout.js" defer></script>
+    <script src="assets/page-transition.js" defer></script>
+    <script src="assets/ui-effects.js" defer></script>
+    <script src="assets/redesign.js" defer></script>
+    <script src="assets/i18n-data.js" defer></script>
+    <script src="support-menu.js" defer></script>
+    <script src="ai-assistant-widget.js" defer data-api="/api/assistant/chat" data-mode="marketplace"></script>
+  </body>
+</html>

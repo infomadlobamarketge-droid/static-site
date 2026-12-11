@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html { background: #f6f7f4; }
+      html[data-theme="dark"] { background: #0b1510; }
+      html.no-fouc body { opacity: 0; }
+    </style>
+    <script>
+      ;(function () {
+        var root = document.documentElement
+        root.classList.add('no-fouc')
+        setTimeout(function () { root.classList.remove('no-fouc') }, 1500)
+      })()
+    </script>
+
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>რეგისტრაცია — მადლობა მარკეტ.ge</title>
+    <meta name="description" content="შექმენი მადლობა მარკეტ.ge-ს ანგარიში — იყიდე მყიდველად ან გახსენი მაღაზია გამყიდველად." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      ;(function () {
+        try {
+          var theme = 'dark'
+          localStorage.setItem('madloba.theme', 'dark')
+          document.documentElement.dataset.theme = theme
+          var lang = localStorage.getItem('madloba.lang')
+          if (lang) document.documentElement.lang = lang
+        } catch (error) {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
+    <link rel="stylesheet" href="assets/auth.css" />
+    <link rel="stylesheet" href="assets/redesign.css" />
+  </head>
+  <body data-page="register">
+    <a class="skip-link" href="#main">კონტენტზე გადასვლა</a>
+    <div id="site-header"></div>
+
+    <main id="main" class="auth-page">
+      <div class="container auth-shell auth-shell-wide">
+        <aside class="auth-visual">
+          <img data-photo="editorial" src="images/photo-river.webp" alt="" />
+          <div class="auth-visual-scrim" aria-hidden="true"></div>
+          <div class="auth-visual-body">
+            <span class="auth-visual-brand">მადლობა მარკეტ<span>.ge</span></span>
+            <h2 class="editorial-title"><span class="brand-word">მადლობა მარკეტ<span>.ge</span></span> <span data-i18n="editorial.titleRest">— საქართველოში წარმოდგენილი პროდუქტები ერთ სივრცეში</span></h2>
+            <p data-i18n="editorial.text">
+              მადლობა მარკეტ.ge აერთიანებს პატარა მეწარმეებს, ოჯახურ სახელოსნოებსა და ბრენდებს.
+            </p>
+            <ul class="auth-visual-list">
+              <li><span data-icon="checkCircle"></span> <span data-i18n="editorial.point1">გადამოწმებული გამყიდველის პროფილი</span></li>
+              <li><span data-icon="checkCircle"></span> <span data-i18n="editorial.point3">მიწოდება თბილისსა და რეგიონებში</span></li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="auth-panel">
+          <div class="auth-card" id="role-step">
+            <span class="auth-eyebrow" data-i18n="reg.eyebrow">ანგარიშის შექმნა</span>
+            <h1 data-i18n="reg.title">როგორ გინდა დარეგისტრირდე?</h1>
+            <p data-i18n="reg.text">
+              აირჩიე ანგარიშის ტიპი — ორივე ვარიანტი ერთიან სისტემაში მუშაობს და ნებისმიერ დროს შეგიძლია გამყიდველიც გახდე.
+            </p>
+
+            <div class="role-grid">
+              <a class="role-card" href="register.html?role=buyer">
+                <span class="role-icon"><span data-icon="user"></span></span>
+                <h2 data-i18n="reg.buyerTitle">რეგისტრაცია მყიდველად</h2>
+                <p data-i18n="reg.buyerText">იყიდე, შეინახე რჩეულები და მართე შენი შეკვეთები.</p>
+                <ul class="role-list">
+                  <li><span data-icon="check"></span> <span data-i18n="reg.buyerPoint1">ანგარიშის შექმნა და პირადი პროფილი</span></li>
+                  <li><span data-icon="check"></span> <span data-i18n="reg.buyerPoint2">პროდუქტების დათვალიერება და რჩეულები</span></li>
+                  <li><span data-icon="check"></span> <span data-i18n="reg.buyerPoint3">კალათა, შეკვეთა და მიწოდება</span></li>
+                  <li><span data-icon="check"></span> <span data-i18n="reg.buyerPoint4">შეკვეთების სტატუსის თვალყურის დევნება</span></li>
+                </ul>
+                <span class="btn btn-primary btn-block"><span data-i18n="reg.buyerCta">მყიდველის ანგარიშის შექმნა</span></span>
+              </a>
+
+              <a class="role-card role-card-seller" href="register.html?role=seller">
+                <span class="role-icon"><span data-icon="store"></span></span>
+                <h2 data-i18n="reg.sellerTitle">რეგისტრაცია გამყიდველად</h2>
+                <p data-i18n="reg.sellerText">გახსენი მაღაზია და გაყიდე შენი პროდუქტი მთელ საქართველოში.</p>
+                <ul class="role-list">
+                  <li><span data-icon="check"></span> <span data-i18n="reg.sellerPoint1">გამყიდველის ანგარიში და პროფილი</span></li>
+                  <li><span data-icon="check"></span> <span data-i18n="reg.sellerPoint2">პროდუქტების გამოქვეყნება და მარაგის მართვა</span></li>
+                  <li><span data-icon="check"></span> <span data-i18n="reg.sellerPoint3">შეკვეთების მიღება და გაყიდვების მართვა</span></li>
+                  <li><span data-icon="check"></span> <span data-i18n="reg.sellerPoint4">პირადი გამყიდველის დაშბორდი</span></li>
+                </ul>
+                <span class="btn btn-accent btn-block"><span data-i18n="reg.sellerCta">გამყიდველის ანგარიშის შექმნა</span></span>
+              </a>
+            </div>
+
+            <p class="auth-alt">
+              <span data-i18n="reg.haveAccount">უკვე გაქვს ანგარიში?</span>
+              <a href="login.html" data-i18n="login.submit">შესვლა</a>
+            </p>
+          </div>
+
+          <div class="auth-card auth-card-form" id="register-panel" hidden>
+            <button class="auth-back" type="button" id="role-back">
+              <span data-icon="arrowLeft"></span> <span data-i18n="reg.back">ანგარიშის ტიპის შეცვლა</span>
+            </button>
+            <span class="auth-eyebrow" id="role-eyebrow">მყიდველი</span>
+            <h1 id="role-title">მყიდველის ანგარიში</h1>
+            <p id="role-subtitle">შეავსე მონაცემები — ანგარიში მზად იქნება ერთ წუთში.</p>
+
+            <form id="register-form" novalidate>
+              <input type="hidden" id="reg-role" value="buyer" />
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="reg-name" data-i18n="reg.name">სახელი და გვარი</label>
+                  <input class="input" id="reg-name" autocomplete="name" placeholder="ნინო ბერიძე" required />
+                </div>
+                <div class="field full">
+                  <label for="reg-email" data-i18n="reg.email">ელფოსტა</label>
+                  <div class="input-icon">
+                    <span data-icon="mail"></span>
+                    <input class="input" id="reg-email" type="email" autocomplete="email" placeholder="name@example.com" required />
+                  </div>
+                </div>
+                <div class="field full">
+                  <label for="reg-phone" data-i18n="reg.phoneOptional">ტელეფონი (არასავალდებულო)</label>
+                  <input class="input" id="reg-phone" type="tel" autocomplete="tel" placeholder="+995 5XX XX XX XX" />
+                </div>
+
+                <div class="seller-only full" data-seller-only hidden>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="reg-shop" data-i18n="reg.shopName">მაღაზიის სახელი</label>
+                      <input class="input" id="reg-shop" placeholder="მაგ: ტექ ნუკი" />
+                    </div>
+                    <div class="field">
+                      <label for="reg-city" data-i18n="reg.city">ქალაქი</label>
+                      <select class="select" id="reg-city"></select>
+                    </div>
+                    <div class="field full">
+                      <label for="reg-business" data-i18n="reg.businessId">ს/კ (არასავალდებულო)</label>
+                      <input class="input" id="reg-business" inputmode="numeric" placeholder="123456789" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="reg-password" data-i18n="reg.password">პაროლი</label>
+                  <div class="password-wrap">
+                    <input class="input" id="reg-password" type="password" autocomplete="new-password" placeholder="••••••••" required />
+                    <button class="password-toggle" type="button" data-toggle-password="reg-password" aria-label="პაროლის ჩვენება">
+                      <span data-icon="eye"></span>
+                    </button>
+                  </div>
+                  <span class="field-hint" data-i18n="reg.hint">პაროლი მინიმუმ 6 სიმბოლო.</span>
+                </div>
+                <div class="field">
+                  <label for="reg-confirm" data-i18n="reg.confirm">გაიმეორე პაროლი</label>
+                  <div class="password-wrap">
+                    <input class="input" id="reg-confirm" type="password" autocomplete="new-password" placeholder="••••••••" required />
+                    <button class="password-toggle" type="button" data-toggle-password="reg-confirm" aria-label="პაროლის ჩვენება">
+                      <span data-icon="eye"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <label class="check terms-check">
+                <input type="checkbox" id="reg-terms" required />
+                <span><span data-i18n="reg.termsPrefix">ვეთანხმები</span> <button class="forgot" type="button" data-terms data-i18n="reg.termsLink">წესებს და პირობებს</button></span>
+              </label>
+              <p class="form-error" id="register-error" role="alert" hidden></p>
+              <button class="btn btn-primary btn-block" type="submit">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="btn-label" id="register-submit-label">ანგარიშის შექმნა</span>
+              </button>
+            </form>
+
+            <p class="auth-alt">
+              <span data-i18n="reg.haveAccount">უკვე გაქვს ანგარიში?</span>
+              <a href="login.html" data-i18n="login.submit">შესვლა</a>
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="assets/auth.js" defer></script>
+    <script src="assets/page-transition.js" defer></script>
+    <script src="assets/ui-effects.js" defer></script>
+    <script src="assets/redesign.js" defer></script>
+    <script src="assets/i18n-data.js" defer></script>
+    <script src="support-menu.js" defer></script>
+    <script src="ai-assistant-widget.js" defer data-api="/api/assistant/chat" data-mode="marketplace"></script>
+  </body>
+</html>
