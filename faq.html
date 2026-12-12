@@ -2,21 +2,10 @@
 <html lang="ka">
   <head>
     <meta charset="UTF-8" />
-    <style>
-      html { background: #f6f7f4; }
-      html[data-theme="dark"] { background: #0b1510; }
-      html.no-fouc body { opacity: 0; }
-    </style>
-    <script>
-      ;(function () {
-        var root = document.documentElement
-        root.classList.add('no-fouc')
-        setTimeout(function () { root.classList.remove('no-fouc') }, 1500)
-      })()
-    </script>
+    <script src="js/boot.js"></script>
 
-    <link rel="icon" type="image/png" href="favicon.png" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>კითხვები და დახმარება — მადლობა მარკეტ.ge</title>
     <meta name="description" content="ხშირად დასმული კითხვები მადლობა მარკეტ.ge-ზე: შეკვეთა, კალათა, მიწოდება, გადახდა, დაბრუნება და გამყიდველობა." />
@@ -26,21 +15,8 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/info.css" />
-    <link rel="stylesheet" href="assets/redesign.css" />
-    <script>
-      ;(function () {
-        try {
-          var theme = 'dark'
-          localStorage.setItem('madloba.theme', 'dark')
-          document.documentElement.dataset.theme = theme
-          var lang = localStorage.getItem('madloba.lang')
-          if (lang) document.documentElement.lang = lang
-        } catch (error) {
-          document.documentElement.dataset.theme = 'dark'
-        }
-      })()
-    </script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/faq.css" />
   </head>
   <body data-page="info" data-doc="faq">
     <a class="skip-link" href="#main">კონტენტზე გადასვლა</a>
@@ -51,12 +27,8 @@
     </main>
 
     <div id="site-footer"></div>
-    <script src="assets/info.js" defer></script>
-    <script src="assets/page-transition.js" defer></script>
-    <script src="assets/ui-effects.js" defer></script>
-    <script src="assets/redesign.js" defer></script>
-    <script src="assets/i18n-data.js" defer></script>
-    <script src="support-menu.js" defer></script>
-    <script src="ai-assistant-widget.js" defer data-api="/api/assistant/chat" data-mode="marketplace"></script>
+    <script src="js/faq.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/ai-assistant-widget.js" defer data-api="/api/assistant/chat" data-mode="marketplace"></script>
   </body>
 </html>

@@ -1,0 +1,14 @@
+/* delivery.html — მხოლოდ ამ გვერდის სტილები (საერთო სტილები: style.css) */
+
+/* compact info sidebar */
+.info-side{gap:10px}
+.info-docs{padding:10px}
+.info-docs ul{gap:1px;margin-top:6px}
+.info-docs a{font-size:.76rem;line-height:1.2;padding:6px 8px;gap:7px}
+.info-docs a .icon{width:14px;height:14px}
+.info-toc{padding:10px}
+.info-toc-label{font-size:.63rem}
+.info-toc ol{gap:2px;margin-top:6px}
+.info-toc li{font-size:.74rem;line-height:1.25}
+.info-toc a{padding:2px 0 2px 17px}
+.info-toc a:before{font-size:.66rem;top:2px;width:13px}

@@ -2,21 +2,10 @@
 <html lang="ka">
   <head>
     <meta charset="UTF-8" />
-    <style>
-      html { background: #f6f7f4; }
-      html[data-theme="dark"] { background: #0b1510; }
-      html.no-fouc body { opacity: 0; }
-    </style>
-    <script>
-      ;(function () {
-        var root = document.documentElement
-        root.classList.add('no-fouc')
-        setTimeout(function () { root.classList.remove('no-fouc') }, 1500)
-      })()
-    </script>
+    <script src="js/boot.js"></script>
 
-    <link rel="icon" type="image/png" href="favicon.png" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ჩემი ანგარიში — მადლობა მარკეტ.ge</title>
     <meta name="description" content="ანგარიშის პარამეტრები, მისამართები და რჩეული პროდუქტები." />
@@ -26,19 +15,8 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/account.css" />
-    <link rel="stylesheet" href="assets/redesign.css" />
-    <script>
-      ;(function () {
-        try {
-          var theme = 'dark'
-          localStorage.setItem('madloba.theme', 'dark')
-          document.documentElement.dataset.theme = theme
-        } catch (error) {
-          document.documentElement.dataset.theme = 'dark'
-        }
-      })()
-    </script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/account.css" />
   </head>
   <body data-page="account">
     <a class="skip-link" href="#main">კონტენტზე გადასვლა</a>
@@ -74,14 +52,14 @@
                   </div>
                 </div>
                 <p class="form-success" id="profile-success" hidden>ცვლილებები შენახულია.</p>
-                <button class="btn btn-primary" type="submit" style="margin-top: 12px">შენახვა</button>
+                <button class="btn btn-primary mt-12" type="submit">შენახვა</button>
               </form>
             </section>
 
             <section class="panel">
               <div class="panel-title"><h2>მიწოდების მისამართები</h2></div>
               <div id="address-list"></div>
-              <form id="address-form" style="margin-top: 12px" novalidate>
+              <form class="mt-12" id="address-form" novalidate>
                 <div class="form-grid">
                   <div class="field">
                     <label for="addr-label">დასახელება</label>
@@ -96,7 +74,7 @@
                     <input class="input" id="addr-address" placeholder="ქუჩა, კორპუსი, ბინა" required />
                   </div>
                 </div>
-                <button class="btn btn-ghost btn-sm" type="submit" style="margin-top: 10px">მისამართის დამატება</button>
+                <button class="btn btn-ghost btn-sm mt-10" type="submit">მისამართის დამატება</button>
               </form>
             </section>
           </div>
@@ -119,7 +97,7 @@
                 </div>
                 <p class="form-error" id="password-error" role="alert" hidden></p>
                 <p class="form-success" id="password-success" hidden>პაროლი შეცვლილია.</p>
-                <button class="btn btn-ghost btn-block" type="submit" style="margin-top: 10px">პაროლის განახლება</button>
+                <button class="btn btn-ghost btn-block mt-10" type="submit">პაროლის განახლება</button>
               </form>
             </section>
 
@@ -131,12 +109,12 @@
             <section class="panel">
               <div class="panel-title"><h2>დახმარება</h2></div>
               <p class="muted small">შეკვეთებთან დაკავშირებული კითხვები გადაწყვეტილია შეკვეთის გვერდიდან.</p>
-              <a class="btn btn-outline btn-sm btn-block" href="orders.html" style="margin-top: 10px">ჩემი შეკვეთები</a>
+              <a class="btn btn-outline btn-sm btn-block mt-10" href="orders.html">ჩემი შეკვეთები</a>
             </section>
           </aside>
         </div>
 
-        <section class="panel" id="seller-panel" style="margin-top: 16px"></section>
+        <section class="panel mt-16" id="seller-panel"></section>
 
         <section class="section">
           <div class="section-head"><h2>რჩეული პროდუქტები</h2></div>
@@ -151,12 +129,8 @@
     </main>
 
     <div id="site-footer"></div>
-    <script src="assets/account.js" defer></script>
-    <script src="assets/page-transition.js" defer></script>
-    <script src="assets/ui-effects.js" defer></script>
-    <script src="assets/redesign.js" defer></script>
-    <script src="assets/i18n-data.js" defer></script>
-    <script src="support-menu.js" defer></script>
-    <script src="ai-assistant-widget.js" defer data-api="/api/assistant/chat" data-mode="marketplace"></script>
+    <script src="js/account.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/ai-assistant-widget.js" defer data-api="/api/assistant/chat" data-mode="marketplace"></script>
   </body>
 </html>

@@ -1,0 +1,7 @@
+/* index.html — მხოლოდ ამ გვერდის სტილები (საერთო სტილები: style.css) */
+
+/* product rows wrapped in a panel card */
+.section-panel{box-sizing:border-box;padding:24px 24px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+[data-theme=dark] .section-panel{background:var(--bg-soft)}
+.section-panel .rail-track{padding-bottom:4px}
+@media (max-width:640px){.section-panel{padding:16px 12px 12px;border-radius:var(--radius)}}
