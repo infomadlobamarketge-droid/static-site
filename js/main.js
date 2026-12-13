@@ -843,15 +843,6 @@
   /* ---------- 1. photo credits ---------- */
   var CREDITS = {
     'autumn-forest.jpg': ['შემოდგომის ტყე ზემოდან', 'Luca Bravo', 'Unsplash License', 'https://unsplash.com/photos/A-fubu9QJxE', 'Unsplash'],
-    'moc-chau-waterfall.jpg': ['ნანგ-ტიენის ჩანჩქერი, მოკ-ჩაუ, ვიეტნამი', 'Nhan Hoang', 'Unsplash License', 'https://unsplash.com/photos/FqVMva-QOY8', 'Unsplash'],
-    'plitvice.jpg': ['პლიტვიცის ტბები, ხორვატია', 'Tesla Delacroix', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Plitvice_Lakes1.jpg'],
-    'matterhorn.jpg': ['მატერჰორნი, შვეიცარია', 'Deralpinbergsteiger', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Matterhorn_reflection_in_the_Riffelsee_at_sunrise.jpg'],
-    'tre-cime.jpg': ['ტრე-ჩიმე, იტალია', 'Eric Kilby', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Tre_Cime_at_sunset.jpg'],
-    'fitz-roy.jpg': ['ფიც-როი, არგენტინა', 'Almonroth', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Fitz_Roy_El_Chalten_sunrise-13.jpg'],
-    'torres-del-paine.jpg': ['ტორეს-დელ-პაინე, ჩილე', 'Pedro Szekely', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Cuernos_del_Paine_in_Torres_del_Paine_National_Park.jpg'],
-    'chola-lake.jpg': ['ჩოლას ტბა, ნეპალი', 'Vyacheslav Argenberg', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Chola_Mountain_Lake,_Nepal.jpg'],
-    'yosemite.jpg': ['იოსემიტი, აშშ', 'Diliff', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Tunnel_View,_Yosemite_Valley,_Yosemite_NP_-_Diliff.jpg'],
-    'bled.jpg': ['ბლედის კუნძული, სლოვენია', 'Petar Milošević', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Blejski_otok,_Bled,_Slovenija_(2025).jpg']
   };
   function addCredit(footer) {
     // The photo's licence asks for the author's name: it is shown only on the "about" page, not over the background.
