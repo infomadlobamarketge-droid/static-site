@@ -159,10 +159,10 @@
     '.mm-tip::before{content:"";position:absolute;left:var(--arrow-x,50%);width:10px;height:10px;margin-left:-5px;' +
     'background:#1d4a33;border:1px solid #2f6b4a;border-right:0;border-bottom:0;top:-6px;transform:rotate(45deg);border-radius:2px 0 0 0}' +
     '.mm-tip.is-above::before{top:auto;bottom:-6px;background:#14321f;transform:rotate(225deg)}' +
-    '[data-theme=dark] .mm-tip{color:#04150c;background:linear-gradient(180deg,#4fd088,#2aa563);border-color:#6fdc9f;' +
+    '[data-theme=dark] .mm-tip{color:#08130c;background:linear-gradient(180deg,#78c192,#4f9a6b);border-color:#8ccba2;' +
     'box-shadow:0 12px 30px -10px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.25)}' +
-    '[data-theme=dark] .mm-tip::before{background:#4fd088;border-color:#6fdc9f}' +
-    '[data-theme=dark] .mm-tip.is-above::before{background:#2aa563}' +
+    '[data-theme=dark] .mm-tip::before{background:#78c192;border-color:#8ccba2}' +
+    '[data-theme=dark] .mm-tip.is-above::before{background:#4f9a6b}' +
     '@media (prefers-reduced-motion:reduce){.mm-tip,.mm-tip.is-above{transition:opacity .1s;transform:none}}'
 
   var style = document.createElement('style')
@@ -842,6 +842,8 @@
 
   /* ---------- 1. photo credits ---------- */
   var CREDITS = {
+    'autumn-forest.jpg': ['შემოდგომის ტყე ზემოდან', 'Luca Bravo', 'Unsplash License', 'https://unsplash.com/photos/A-fubu9QJxE', 'Unsplash'],
+    'moc-chau-waterfall.jpg': ['ნანგ-ტიენის ჩანჩქერი, მოკ-ჩაუ, ვიეტნამი', 'Nhan Hoang', 'Unsplash License', 'https://unsplash.com/photos/FqVMva-QOY8', 'Unsplash'],
     'plitvice.jpg': ['პლიტვიცის ტბები, ხორვატია', 'Tesla Delacroix', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Plitvice_Lakes1.jpg'],
     'matterhorn.jpg': ['მატერჰორნი, შვეიცარია', 'Deralpinbergsteiger', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Matterhorn_reflection_in_the_Riffelsee_at_sunrise.jpg'],
     'tre-cime.jpg': ['ტრე-ჩიმე, იტალია', 'Eric Kilby', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Tre_Cime_at_sunset.jpg'],
@@ -863,7 +865,7 @@
     host.appendChild(el('p', { class: 'rd-credit' }, [
       t('bg') + ': ' + c[0] + ' · ',
       el('a', { href: c[3], target: '_blank', rel: 'noopener', text: c[1] }),
-      ' · ' + c[2] + ' · Wikimedia Commons'
+      ' · ' + c[2] + ' · ' + (c[4] || 'Wikimedia Commons')
     ]));
   }
   whenReady('.site-footer', addCredit);
@@ -1120,6 +1122,16 @@
 
   /* ---------- 6. catalog: view toggle + chips ---------- */
   function setupCatalog() {
+    // phones: filters fold behind one button so products show without a long scroll (CSS hides them only ≤760px)
+    whenReady('.filters', function (f) {
+      if (f.querySelector('.rd-filter-toggle')) return;
+      var btn = el('button', { type: 'button', class: 'btn btn-ghost rd-filter-toggle', 'aria-expanded': 'false', text: L('ფილტრები', 'Filters', 'Фильтры') });
+      btn.addEventListener('click', function () {
+        var open = f.classList.toggle('rd-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      f.insertBefore(btn, f.firstChild);
+    });
     whenReady('.results-bar', function (bar) {
       var grid = doc.getElementById('product-grid');
       if (!grid) return;
@@ -1293,10 +1305,18 @@
       icon.appendChild(el('img', { src: src, alt: '', loading: 'lazy' }));
     });
   }
-  function eyebrow(section, text) {
-    var head = section && section.querySelector('.section-head > div');
-    if (!head || head.querySelector('.rd-eyebrow')) return;
-    head.insertBefore(el('span', { class: 'rd-eyebrow', text: text }), head.firstChild);
+  // Wrap each home rail in a frame and move its prev/next arrows to the rail's sides.
+  function frameRails() {
+    doc.querySelectorAll('.rail-track').forEach(function (track) {
+      if (track.parentNode.classList.contains('rd-rail')) return;
+      var section = track.closest('section');
+      var nav = section && section.querySelector('.rail-nav');
+      var wrap = el('div', { class: 'rd-rail' });
+      track.parentNode.insertBefore(wrap, track);
+      wrap.appendChild(track);
+      if (nav) wrap.appendChild(nav);
+      if (section) section.classList.add('rd-framed');
+    });
   }
   function findCat(label) {
     var cats = readDb().categories || [];
@@ -1309,14 +1329,10 @@
 
     var grid = doc.getElementById('category-grid');
     if (grid) {
-      eyebrow(grid.closest('section'), L('კატეგორიები', 'Categories', 'Категории'));
       catPhotos(grid);
       new MutationObserver(function () { catPhotos(grid); }).observe(grid, { childList: true });
     }
-    [['featured-grid', L('რჩეული', 'Featured', 'Избранное')], ['new-grid', L('სიახლე', 'New', 'Новинки')], ['popular-grid', L('პოპულარული', 'Popular', 'Популярное')]].forEach(function (p) {
-      var g = doc.getElementById(p[0]);
-      if (g) eyebrow(g.closest('section'), p[1]);
-    });
+    frameRails();
 
     var offers = doc.getElementById('offers');
     if (offers && !offers.querySelector('.rd-mosaic')) {
@@ -1360,7 +1376,7 @@
       ];
       var how = el('section', { class: 'container section', id: 'how' }, [
         el('div', { class: 'rd-how' }, [
-          el('div', {}, [el('span', { class: 'rd-eyebrow', text: L('როგორ მუშაობს', 'How it works', 'Как это работает') }), el('h2', { text: L('სამი ნაბიჯი შენს შეკვეთამდე', 'Three steps to your order', 'Три шага до заказа') })]),
+          el('div', {}, [el('h2',{ text: L('სამი ნაბიჯი შენს შეკვეთამდე', 'Three steps to your order', 'Три шага до заказа') })]),
           el('div', { class: 'rd-how-steps' }, steps.map(function (s) {
             return el('div', { class: 'rd-how-step' }, [el('b', { text: s[0] }), el('h3', { text: s[1] }), el('p', { text: s[2] })]);
           }))
@@ -1518,6 +1534,20 @@
     var root = doc.documentElement;
     new MutationObserver(function () { if (root.dataset.theme !== 'dark') root.dataset.theme = 'dark'; }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
     whenReady('[data-theme-toggle]', function (btn) { btn.remove(); });
+    // logo text in Mtavruli: CSS text-transform leaves Georgian alone in Chrome, so convert the text itself (".ge" stays as is)
+    whenReady('.brand .brand-word', function () {
+      doc.querySelectorAll('.brand .brand-word').forEach(function (w) {
+        var t = w.firstChild;
+        if (t && t.nodeType === 3) t.textContent = t.textContent.toUpperCase();
+      });
+    });
+    // the header is built by each page's bundle; add "About us" here once for all pages
+    whenReady('.main-nav ul', function (ul) {
+      if (ul.querySelector('a[href="about.html"]')) return;
+      var a = el('a', { href: 'about.html', text: L('ჩვენს შესახებ', 'About us', 'О нас') });
+      if (doc.body.getAttribute('data-doc') === 'about') a.setAttribute('aria-current', 'page');
+      ul.appendChild(el('li', {}, [a]));
+    });
     ticker();
     tabBar();
     if (page === 'home') setupHome();
