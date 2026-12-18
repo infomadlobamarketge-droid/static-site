@@ -1138,8 +1138,22 @@
         lBtn.setAttribute('aria-pressed', v === 'list' ? 'true' : 'false');
         try { localStorage.setItem(VKEY, v); } catch (e) {}
       }
-      gBtn.addEventListener('click', function () { apply('grid'); });
-      lBtn.addEventListener('click', function () { apply('list'); });
+      // cards on screen morph between layouts; no API or reduced motion = instant switch
+      function switchTo(v) {
+        if (v === view) return;
+        var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!doc.startViewTransition || reduce) return apply(v);
+        var cards = Array.prototype.filter.call(grid.children, function (c) {
+          var r = c.getBoundingClientRect();
+          return r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+        });
+        cards.forEach(function (c, i) { c.style.viewTransitionName = 'rd-card-' + i; });
+        doc.startViewTransition(function () { apply(v); }).finished.finally(function () {
+          cards.forEach(function (c) { c.style.viewTransitionName = ''; });
+        });
+      }
+      gBtn.addEventListener('click', function () { switchTo('grid'); });
+      lBtn.addEventListener('click', function () { switchTo('list'); });
       var sort = bar.querySelector('.sort');
       var wrap = el('div', { class: 'rd-view', role: 'group', 'aria-label': t('grid') + ' / ' + t('list') }, [gBtn, lBtn]);
       if (sort) sort.parentNode.insertBefore(wrap, sort.nextSibling); else bar.appendChild(wrap);
@@ -1432,28 +1446,83 @@
           var b = el('button', { type: 'button', 'aria-label': L('ფოტო ', 'Photo ', 'Фото ') + (i + 1), 'aria-pressed': i === 0 ? 'true' : 'false' }, [el('img', { src: img.getAttribute('src'), alt: '' })]);
           b.querySelector('img').style.objectPosition = c;
           b.addEventListener('click', function () {
+            cur = i;
             img.style.objectPosition = c;
             counter.textContent = '0' + (i + 1) + ' / 04';
             [].forEach.call(thumbs.children, function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+            [].forEach.call(dots.children, function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
           });
           thumbs.appendChild(b);
         });
+        // phones (thumbnails hidden): swipe the photo left/right, or tap the dots
+        var cur = 0;
+        function go(i) { thumbs.children[(i + crops.length) % crops.length].click(); }
+        var dots = el('div', { class: 'rd-dots' }, crops.map(function (c, i) {
+          return el('button', { type: 'button', 'aria-label': L('ფოტო ', 'Photo ', 'Фото ') + (i + 1), 'aria-pressed': i === 0 ? 'true' : 'false', onclick: function () { go(i); } });
+        }));
+        var sx = 0, sy = 0;
+        media.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+        media.addEventListener('touchend', function (e) {
+          var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+        }, { passive: true });
         media.parentNode.insertBefore(gallery, media);
         gallery.appendChild(thumbs);
         gallery.appendChild(media);
         media.appendChild(counter);
+        media.appendChild(dots);
       }
       // three info tiles under the seller box
       var seller = doc.getElementById('seller-box');
       if (seller && !doc.querySelector('.rd-tiles')) {
         var tiles = [
-          ['<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"></path><circle cx="7" cy="18" r="1.6"></circle><circle cx="17" cy="18" r="1.6"></circle>', L('მიწოდება', 'Delivery', 'Доставка'), L('მთელ საქართველოში', 'Across Georgia', 'По всей Грузии')],
-          ['<path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"></path>', L('დაბრუნება', 'Returns', 'Возврат'), L('წესების მიხედვით', 'Per the rules', 'По правилам')],
-          ['<path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6Z"></path><path d="m9 12 2 2 4-4"></path>', L('გადახდა', 'Payment', 'Оплата'), L('ქართულ ლარში', 'In Georgian lari', 'В грузинских лари')]
+          ['<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"></path><circle cx="7" cy="18" r="1.6"></circle><circle cx="17" cy="18" r="1.6"></circle>', L('მიწოდება', 'Delivery', 'Доставка'), L('საქართველოს მასშტაბით', 'Across Georgia', 'По всей Грузии')],
+          ['<path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"></path>', L('დაბრუნება', 'Returns', 'Возврат'), L('კანონით დადგენილი პირობებით', 'On terms set by law', 'На условиях, установленных законом')],
+          ['<path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6Z"></path><path d="m9 12 2 2 4-4"></path>', L('გადახდა', 'Payment', 'Оплата'), L('კურიერთან, მიღებისას', 'To the courier, on receipt', 'Курьеру, при получении')]
         ];
         seller.parentNode.insertBefore(el('div', { class: 'rd-tiles' }, tiles.map(function (x) {
           return el('div', {}, [svg(x[0], 20), el('strong', { text: x[1] }), el('span', { text: x[2] })]);
         })), seller.nextSibling);
+      }
+      // "about the seller" card under the photo: shop info, link to the shop, other products of the same seller
+      var gal = doc.querySelector('.rd-gallery');
+      if (gal && !doc.querySelector('.rd-seller')) {
+        var db = {}; try { db = JSON.parse(localStorage.getItem('madloba.db.v1')) || {}; } catch (e) {}
+        var pid = new URLSearchParams(location.search).get('id');
+        var prod = (db.products || []).filter(function (x) { return x.id === pid; })[0];
+        var shop = prod && (db.sellers || []).filter(function (x) { return x.id === prod.sellerId; })[0];
+        if (shop) {
+          var own = (db.products || []).filter(function (x) { return x.sellerId === shop.id && x.status === 'active'; });
+          var others = own.filter(function (x) { return x.id !== pid; }).slice(0, 4);
+          var since = new Date(shop.createdAt).getFullYear();
+          var shopUrl = 'catalog.html?seller=' + encodeURIComponent(shop.id);
+          var card = el('section', { class: 'rd-glass rd-seller' }, [
+            el('h2', { text: L('გამყიდველის შესახებ', 'About the seller', 'О продавце') }),
+            el('div', { class: 'rd-seller-head' }, [
+              el('span', { class: 'rd-seller-logo', text: shop.name.charAt(0) }),
+              el('div', { class: 'rd-seller-info' }, [
+                el('strong', { text: shop.name }),
+                el('span', {}, [svg('<path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z"></path><circle cx="12" cy="10" r="2.5"></circle>', 14), ' ' + shop.city])
+              ]),
+              el('a', { class: 'btn btn-outline', href: shopUrl, text: L('მაღაზიის ნახვა', 'View shop', 'Открыть магазин') })
+            ]),
+            el('p', { class: 'rd-seller-desc', text: L(
+              'მადლობა მარკეტ.ge-ზე ' + since + ' წლიდან · ' + own.length + ' პროდუქტი.',
+              'On madloba.ge since ' + since + ' · ' + own.length + ' products.',
+              'На madloba.ge с ' + since + ' года · товаров: ' + own.length + '.') })
+          ]);
+          if (others.length) {
+            card.appendChild(el('h3', { text: L('ამ გამყიდველის სხვა პროდუქტები', 'More from this seller', 'Другие товары продавца') }));
+            card.appendChild(el('div', { class: 'rd-seller-products' }, others.map(function (x) {
+              return el('a', { href: 'product.html?id=' + encodeURIComponent(x.id) }, [
+                el('img', { src: x.image, alt: '', loading: 'lazy' }),
+                el('span', { text: x.title }),
+                el('strong', { text: x.price + ' ₾' })
+              ]);
+            })));
+          }
+          gal.parentNode.insertBefore(card, gal.nextSibling);
+        }
       }
       // description / specs / delivery as tabs
       var copy = doc.querySelector('.detail-copy');
@@ -1853,6 +1922,8 @@
     "ყიდვის გაგრძელება": "Continue shopping|Продолжить покупки",
     "კალათაში დამატება": "Add to cart|В корзину",
     "ახლავე ყიდვა": "Buy now|Купить сейчас",
+    "ახლავე შეძენა": "Buy now|Купить сейчас",
+    "მოთხოვნილი რაოდენობა მარაგში არ არის.": "The requested quantity is not in stock.|Запрошенного количества нет в наличии.",
     "კალათიდან წაშლა": "Remove from cart|Удалить из корзины",
     "რაოდენობის შემცირება": "Decrease quantity|Уменьшить количество",
     "რაოდენობის გაზრდა": "Increase quantity|Увеличить количество",
@@ -1862,7 +1933,7 @@
     "შესაძლოა პროდუქტი წაშლილია ან ჯერ არ არის გამოქვეყნებული.": "The product may be deleted or not published yet.|Возможно, товар удалён или ещё не опубликован.",
     "შეკვეთები ჯერ არ არის": "No orders yet|Заказов пока нет",
     "როცა პირველ შეკვეთას გააფორმებ, ის აქ გამოჩნდება.": "Your first order will appear here.|Здесь появится ваш первый заказ.",
-    "თვალი ადევნე შეკვეთის სტატუსს, ნახე შეძენილი პროდუქტები და გააუქმე შეკვეთა, თუ წესები ამის საშუალებას იძლევა.": "Track the order status, see the items you bought and cancel the order if the rules allow it.|Следите за статусом заказа, смотрите купленные товары и отменяйте заказ, если правила это позволяют.",
+    "თვალი ადევნე შეკვეთის სტატუსს, ნახე შეძენილი პროდუქტები და სურვილისამებრ გააუქმე შეკვეთა.": "Track the order status, see the items you bought and cancel the order if you wish.|Следите за статусом заказа, смотрите купленные товары и при желании отменяйте заказ.",
     "მართე პირადი ინფორმაცია, მისამართები და გამყიდველის სტატუსი.": "Manage your personal information, addresses and seller status.|Управляйте личной информацией, адресами и статусом продавца.",
     "შექმენი მაღაზიის პროფილი. განაცხადს ადმინისტრატორი განიხილავს და დაადასტურებს.": "Create a store profile. An administrator will review and confirm the application.|Создайте профиль магазина. Администратор рассмотрит и подтвердит заявку.",
     "შექმენი გამყიდველის პროფილი — განაცხადს ადმინისტრატორი განიხილავს.": "Create a seller profile — an administrator will review the application.|Создайте профиль продавца — администратор рассмотрит заявку.",
@@ -1892,7 +1963,9 @@
     "ვაჟა-ფშაველას 33, ბინა 12": "33 Vazha-Pshavela St, apt. 12|ул. Важа-Пшавела 33, кв. 12",
 
     /* ---- checkout, cart and orders ---- */
+    "მიწოდებას უზრუნველყოფს გამყიდველი ან მის მიერ შერჩეული კურიერი. მიწოდების ვადა და ღირებულება განისაზღვრება გამყიდველის პირობებით და შეკვეთის დადასტურებამდე გეცნობება. დაბრუნება ხდება საქართველოს კანონმდებლობით დადგენილი პირობებით — დეტალები იხილე გვერდზე „დაბრუნება“.": "Delivery is provided by the seller or a courier they choose. Delivery time and cost are set by the seller and shown to you before the order is confirmed. Returns follow the conditions set by Georgian law — see the Returns page for details.|Доставку обеспечивает продавец или выбранный им курьер. Срок и стоимость доставки определяет продавец, они сообщаются до подтверждения заказа. Возврат осуществляется на условиях, установленных законодательством Грузии, — подробнее на странице «Возврат».",
     "მიწოდება ხდება გამყიდველის მიერ მითითებულ ქალაქში. კურიერის ღირებულება — 5 ₾, უფასოა 150 ₾-ზე მეტი შეკვეთისას. დაბრუნების პირობები განისაზღვრება გამყიდველის წესებით და შეკვეთის დეტალებშია მითითებული.": "Delivery is made by the seller in the listed city. Courier costs 5 ₾ and is free for orders over 150 ₾. Return terms follow the seller's rules and are shown in the order details.|Доставку выполняет продавец в указанном городе. Курьер стоит 5 ₾ и бесплатен при заказе от 150 ₾. Условия возврата определяются правилами продавца и указаны в деталях заказа.",
+    "მადლობა მარკეტ.ge არის დამაკავშირებელი პლატფორმა მყიდველსა და გამყიდველს შორის. პროდუქტის გამყიდველია ამ გვერდზე მითითებული პარტნიორი. მიწოდებას უზრუნველყოფს გამყიდველი ან მის მიერ შერჩეული კურიერი. გადახდა ხდება კურიერთან, პროდუქტის მიღებისას.": "madloba.ge is a platform that connects buyers and sellers. The seller of this product is the partner shown on this page. Delivery is provided by the seller or a courier they choose. You pay the courier when you receive the product.|madloba.ge — платформа, которая связывает покупателя и продавца. Продавец товара — партнёр, указанный на этой странице. Доставку обеспечивает продавец или выбранный им курьер. Оплата производится курьеру при получении товара.",
     "შეკვეთა და გადახდა ხდება მადლობა მარკეტ.ge-ზე. პროდუქტის ხარისხსა და მარაგზე პასუხისმგებელია გამყიდველი.": "Ordering and payment happen on მადლობა მარკეტ.ge. The seller is responsible for product quality and stock.|Заказ и оплата происходят на მადლობა მარკეტ.ge. За качество товара и наличие отвечает продавец.",
     "ერთ კალათაში შეგიძლია რამდენიმე გამყიდველის პროდუქტი — შეკვეთა ავტომატურად დაიყოფა გამყიდველების მიხედვით.": "You can put products from several sellers in one cart — the order is split by seller automatically.|В одной корзине могут быть товары разных продавцов — заказ автоматически делится по продавцам.",
     "მიწოდება უფასოა 150 ₾-ზე მეტი შეკვეთისას თითოეულ გამყიდველთან.": "Delivery is free for orders over 150 ₾ with each seller.|Доставка бесплатна при заказе от 150 ₾ у каждого продавца.",
